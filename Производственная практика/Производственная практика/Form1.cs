@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace Производственная_практика
 {
-    public partial class Form1 : Form
+    public partial class Авторизация : Form
     {
-        public Form1()
+        public Авторизация()
         {
             InitializeComponent();
+        }
+
+        private void lblPassword_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
