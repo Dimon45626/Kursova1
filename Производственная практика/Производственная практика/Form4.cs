@@ -28,9 +28,6 @@ namespace Производственная_практика
             dgvOrders.SelectionChanged += dgvOrders_SelectionChanged;
         }
 
-        // =========================================
-        // ЗАГРУЗКА ФОРМЫ
-        // =========================================
         private void Form4_Load(object sender, EventArgs e)
         {
             lblTitle.Text = "Список заказов";
@@ -40,9 +37,6 @@ namespace Производственная_практика
             ЗагрузитьЗаказы();
         }
 
-        // =========================================
-        // НАСТРОЙКА ТАБЛИЦЫ
-        // =========================================
         private void НастроитьТаблицу()
         {
             dgvOrders.AutoGenerateColumns = false;
@@ -96,9 +90,6 @@ namespace Производственная_практика
             });
         }
 
-        // =========================================
-        // ЗАГРУЗКА ЗАКАЗОВ ИЗ ТАБЛИЦЫ Orders
-        // =========================================
         private void ЗагрузитьЗаказы()
         {
             try
@@ -157,9 +148,6 @@ namespace Производственная_практика
             }
         }
 
-        // =========================================
-        // ВЫБОР ЗАКАЗА
-        // =========================================
         private void dgvOrders_SelectionChanged(object sender, EventArgs e)
         {
             ВыбратьЗаказ();
@@ -189,9 +177,6 @@ namespace Производственная_практика
             }
         }
 
-        // =========================================
-        // СОХРАНЕНИЕ ДАТЫ
-        // =========================================
         private void btnSaveDate_Click(object sender, EventArgs e)
         {
             if (выбранныйКодЗаказа == -1)
@@ -250,9 +235,6 @@ namespace Производственная_практика
             }
         }
 
-        // =========================================
-        // УДАЛЕНИЕ ЗАКАЗА
-        // =========================================
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (выбранныйКодЗаказа == -1)
@@ -282,7 +264,6 @@ namespace Производственная_практика
                     {
                         try
                         {
-                            // Удаляем состав заказа
                             string queryItems = @"
                                 DELETE FROM OrderItems
                                 WHERE OrderID = @OrderID;
@@ -294,7 +275,6 @@ namespace Производственная_практика
                                 command.ExecuteNonQuery();
                             }
 
-                            // Удаляем сам заказ
                             string queryOrder = @"
                                 DELETE FROM Orders
                                 WHERE OrderID = @OrderID;
@@ -332,17 +312,11 @@ namespace Производственная_практика
             }
         }
 
-        // =========================================
-        // КНОПКА НАЗАД
-        // =========================================
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        // =========================================
-        // ОСТАЛЬНЫЕ СОБЫТИЯ
-        // =========================================
         private void dgvOrders_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
         private void lblTitle_Click(object sender, EventArgs e) { }
         private void dtpDate_ValueChanged(object sender, EventArgs e) { }

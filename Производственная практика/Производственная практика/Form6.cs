@@ -32,7 +32,6 @@ namespace Производственная_практика
                 {
                     соединение.Open();
 
-                    // Запрос берет Login, LastName, FirstName из Users и RoleName из Roles
                     string запрос = @"
                         SELECT TOP 1
                             u.Login,
@@ -49,7 +48,6 @@ namespace Производственная_практика
 
                         using (SqlDataReader reader = команда.ExecuteReader())
                         {
-                            // Если такого логина нет в базе
                             if (!reader.Read())
                             {
                                 MessageBox.Show("Пользователь с таким логином не найден!", "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -58,7 +56,6 @@ namespace Производственная_практика
                                 return;
                             }
 
-                            // Формируем ФИО из LastName и FirstName
                             string фамилия = reader["LastName"].ToString().Trim();
                             string имя = reader["FirstName"].ToString().Trim();
 
@@ -71,21 +68,16 @@ namespace Производственная_практика
 
                 Form следующаяФорма;
 
-                // Проверяем роль и выбираем нужную форму
                 if (ТекущаяРоль == "Авторизованный")
                 {
-                    // Пользователь -> Форма 2 (каталог)
-                    // Примечание: если класс формы называется Каталогтоваров, замените Form2 на Каталогтоваров
                     следующаяФорма = new Каталогтоваров();
                 }
                 else if (ТекущаяРоль == "Менеджер" || ТекущаяРоль == "Администратор")
                 {
-                    // Менеджер или Администратор -> Форма 4 (список заказов)
                     следующаяФорма = new Form4();
                 }
                 else
                 {
-                    // Остальные роли (например, Неавторизованный, Кладовщик и т.д.)
                     MessageBox.Show("У вас нет доступа к программе!", "Доступ запрещён", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
@@ -109,7 +101,6 @@ namespace Производственная_практика
             }
         }
 
-        // Пустые методы для конструктора
         private void lblTitle_Click(object sender, EventArgs e) { }
         private void lblLogin_Click(object sender, EventArgs e) { }
         private void txtLogin_TextChanged(object sender, EventArgs e) { }

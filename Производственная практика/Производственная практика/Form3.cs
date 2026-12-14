@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -22,10 +21,6 @@ namespace Производственная_практика
             ПодключитьСобытия();
             ОбновитьЗаказ();
         }
-
-        // =====================================
-        // НАСТРОЙКА ТАБЛИЦЫ
-        // =====================================
 
         private void НастроитьТаблицу()
         {
@@ -100,10 +95,6 @@ namespace Производственная_практика
             dgvOrder.Columns["Фото"].DefaultCellStyle.NullValue = null;
         }
 
-        // =====================================
-        // ПОДКЛЮЧЕНИЕ СОБЫТИЙ
-        // =====================================
-
         private void ПодключитьСобытия()
         {
             btnBack.Click -= btnBack_Click;
@@ -133,10 +124,6 @@ namespace Производственная_практика
             dgvOrder.DataError -= dgvOrder_DataError;
             dgvOrder.DataError += dgvOrder_DataError;
         }
-
-        // =====================================
-        // ОБНОВЛЕНИЕ ЗАКАЗА
-        // =====================================
 
         private void ОбновитьЗаказ()
         {
@@ -182,10 +169,6 @@ namespace Производственная_практика
             }
         }
 
-        // =====================================
-        // ПРИМЕНЕНИЕ ИЗМЕНЕНИЯ ЯЧЕЙКИ
-        // =====================================
-
         private void dgvOrder_CurrentCellDirtyStateChanged(
             object sender, EventArgs e)
         {
@@ -195,10 +178,6 @@ namespace Производственная_практика
                     DataGridViewDataErrorContexts.Commit);
             }
         }
-
-        // =====================================
-        // ИЗМЕНЕНИЕ КОЛИЧЕСТВА
-        // =====================================
 
         private void dgvOrder_CellValueChanged(
             object sender, DataGridViewCellEventArgs e)
@@ -262,10 +241,6 @@ namespace Производственная_практика
             ПересчитатьИтог();
         }
 
-        // =====================================
-        // ПЕРЕСЧЁТ ИТОГА
-        // =====================================
-
         private void ПересчитатьИтог()
         {
             decimal итог = 0;
@@ -278,10 +253,6 @@ namespace Производственная_практика
             lblTotal.Text =
                 "Итого: " + итог.ToString("N2") + " руб.";
         }
-
-        // =====================================
-        // УДАЛЕНИЕ ТОВАРА
-        // =====================================
 
         private void dgvOrder_CellContentClick(
             object sender, DataGridViewCellEventArgs e)
@@ -311,10 +282,6 @@ namespace Производственная_практика
                 ОбновитьЗаказ();
             }
         }
-
-        // =====================================
-        // ОФОРМЛЕНИЕ ЗАКАЗА
-        // =====================================
 
         private void btnConfirm_Click(
             object sender, EventArgs e)
@@ -363,29 +330,17 @@ namespace Производственная_практика
             Close();
         }
 
-        // =====================================
-        // ВОЗВРАТ НАЗАД
-        // =====================================
-
         private void btnBack_Click(
             object sender, EventArgs e)
         {
             Close();
         }
 
-        // =====================================
-        // ОБРАБОТКА ОШИБОК ТАБЛИЦЫ
-        // =====================================
-
         private void dgvOrder_DataError(
             object sender, DataGridViewDataErrorEventArgs e)
         {
             e.ThrowException = false;
         }
-
-        // =====================================
-        // ПУСТЫЕ ОБРАБОТЧИКИ DESIGNER
-        // =====================================
 
         private void lblTitle_Click(object sender, EventArgs e)
         {
@@ -397,6 +352,11 @@ namespace Производственная_практика
 
         private void lblTotal_Click(object sender, EventArgs e)
         {
+        }
+
+        private void ФормированиеЗаказа_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
