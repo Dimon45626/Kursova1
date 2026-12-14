@@ -1,31 +1,20 @@
-﻿namespace Производственная_практика
+﻿
+namespace Производственная_практика
 {
     partial class Каталогтоваров
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.lblTitle = new System.Windows.Forms.Label();
@@ -37,14 +26,15 @@
             this.numQuantity = new System.Windows.Forms.NumericUpDown();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnMyOrder = new System.Windows.Forms.Button();
-            this.btnOrders = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
             this.lblQuantity = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
             this.SuspendLayout();
@@ -71,9 +61,9 @@
             // 
             this.txtSearch.Location = new System.Drawing.Point(12, 87);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(100, 20);
+            this.txtSearch.Size = new System.Drawing.Size(150, 20);
             this.txtSearch.TabIndex = 2;
-            this.txtSearch.Text = "Поиск товара";
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
             // cmbCategory
             // 
@@ -82,16 +72,16 @@
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(121, 21);
             this.cmbCategory.TabIndex = 3;
-            this.cmbCategory.Text = "Категория";
+            this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
             // 
             // cmbSort
             // 
             this.cmbSort.FormattingEnabled = true;
             this.cmbSort.Location = new System.Drawing.Point(12, 136);
             this.cmbSort.Name = "cmbSort";
-            this.cmbSort.Size = new System.Drawing.Size(121, 21);
+            this.cmbSort.Size = new System.Drawing.Size(160, 21);
             this.cmbSort.TabIndex = 4;
-            this.cmbSort.Text = "Сортировка";
+            this.cmbSort.SelectedIndexChanged += new System.EventHandler(this.cmbSort_SelectedIndexChanged);
             // 
             // dgvProducts
             // 
@@ -102,7 +92,9 @@
             this.Column1,
             this.Column2,
             this.Column3,
-            this.Column4});
+            this.Column4,
+            this.Column5,
+            this.Column6});
             this.dgvProducts.Location = new System.Drawing.Point(10, 163);
             this.dgvProducts.MultiSelect = false;
             this.dgvProducts.Name = "dgvProducts";
@@ -110,7 +102,7 @@
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvProducts.Size = new System.Drawing.Size(656, 193);
             this.dgvProducts.TabIndex = 5;
-            this.dgvProducts.Tag = "Таблица товаров";
+            this.dgvProducts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellContentClick);
             // 
             // numQuantity
             // 
@@ -118,7 +110,7 @@
             this.numQuantity.Name = "numQuantity";
             this.numQuantity.Size = new System.Drawing.Size(55, 20);
             this.numQuantity.TabIndex = 6;
-            this.numQuantity.Tag = "Количество";
+            this.numQuantity.ValueChanged += new System.EventHandler(this.numQuantity_ValueChanged);
             // 
             // btnAdd
             // 
@@ -128,33 +120,27 @@
             this.btnAdd.TabIndex = 7;
             this.btnAdd.Text = "Добавить в заказ";
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnMyOrder
             // 
             this.btnMyOrder.Location = new System.Drawing.Point(12, 409);
             this.btnMyOrder.Name = "btnMyOrder";
-            this.btnMyOrder.Size = new System.Drawing.Size(98, 23);
+            this.btnMyOrder.Size = new System.Drawing.Size(110, 23);
             this.btnMyOrder.TabIndex = 8;
             this.btnMyOrder.Text = "Мой заказ";
             this.btnMyOrder.UseVisualStyleBackColor = true;
-            // 
-            // btnOrders
-            // 
-            this.btnOrders.Location = new System.Drawing.Point(299, 409);
-            this.btnOrders.Name = "btnOrders";
-            this.btnOrders.Size = new System.Drawing.Size(75, 23);
-            this.btnOrders.TabIndex = 9;
-            this.btnOrders.Text = "Заказы";
-            this.btnOrders.UseVisualStyleBackColor = true;
+            this.btnMyOrder.Click += new System.EventHandler(this.btnMyOrder_Click);
             // 
             // btnExit
             // 
             this.btnExit.Location = new System.Drawing.Point(591, 409);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(75, 23);
-            this.btnExit.TabIndex = 10;
+            this.btnExit.TabIndex = 9;
             this.btnExit.Text = "Выйти";
             this.btnExit.UseVisualStyleBackColor = true;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // lblQuantity
             // 
@@ -162,8 +148,8 @@
             this.lblQuantity.Location = new System.Drawing.Point(9, 367);
             this.lblQuantity.Name = "lblQuantity";
             this.lblQuantity.Size = new System.Drawing.Size(66, 13);
-            this.lblQuantity.TabIndex = 11;
-            this.lblQuantity.Text = "Количетсво";
+            this.lblQuantity.TabIndex = 10;
+            this.lblQuantity.Text = "Количество";
             // 
             // label1
             // 
@@ -171,32 +157,44 @@
             this.label1.Location = new System.Drawing.Point(12, 53);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(110, 13);
-            this.label1.TabIndex = 12;
+            this.label1.TabIndex = 11;
             this.label1.Text = "Поиск и сортировка";
             // 
             // Column1
             // 
-            this.Column1.HeaderText = "Название";
+            this.Column1.HeaderText = "Фото";
             this.Column1.Name = "Column1";
             this.Column1.ReadOnly = true;
             // 
             // Column2
             // 
-            this.Column2.HeaderText = "Порода";
+            this.Column2.HeaderText = "Наименование";
             this.Column2.Name = "Column2";
             this.Column2.ReadOnly = true;
             // 
             // Column3
             // 
-            this.Column3.HeaderText = "Цена";
+            this.Column3.HeaderText = "Порода дерева";
             this.Column3.Name = "Column3";
             this.Column3.ReadOnly = true;
             // 
             // Column4
             // 
-            this.Column4.HeaderText = "Остаток";
+            this.Column4.HeaderText = "Категория";
             this.Column4.Name = "Column4";
             this.Column4.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            this.Column5.HeaderText = "Цена";
+            this.Column5.Name = "Column5";
+            this.Column5.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            this.Column6.HeaderText = "Остаток";
+            this.Column6.Name = "Column6";
+            this.Column6.ReadOnly = true;
             // 
             // Каталогтоваров
             // 
@@ -206,7 +204,6 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblQuantity);
             this.Controls.Add(this.btnExit);
-            this.Controls.Add(this.btnOrders);
             this.Controls.Add(this.btnMyOrder);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.numQuantity);
@@ -218,6 +215,7 @@
             this.Controls.Add(this.lblTitle);
             this.Name = "Каталогтоваров";
             this.Text = "Каталог товаров";
+            this.Load += new System.EventHandler(this.Каталогтоваров_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             this.ResumeLayout(false);
@@ -236,13 +234,14 @@
         private System.Windows.Forms.NumericUpDown numQuantity;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnMyOrder;
-        private System.Windows.Forms.Button btnOrders;
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Label lblQuantity;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewButtonColumn Column3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
     }
 }

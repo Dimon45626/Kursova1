@@ -34,6 +34,7 @@
             this.btnConfirm = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.lblOrderNumber = new System.Windows.Forms.Label();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -49,6 +50,7 @@
             this.lblTitle.Size = new System.Drawing.Size(125, 13);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Формирование заказа";
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // dgvOrder
             // 
@@ -57,6 +59,7 @@
             this.dgvOrder.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvOrder.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvOrder.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column5,
             this.Column1,
             this.Column2,
             this.Column3,
@@ -67,6 +70,7 @@
             this.dgvOrder.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvOrder.Size = new System.Drawing.Size(776, 266);
             this.dgvOrder.TabIndex = 1;
+            this.dgvOrder.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOrder_CellContentClick);
             // 
             // lblTotal
             // 
@@ -76,6 +80,7 @@
             this.lblTotal.Size = new System.Drawing.Size(72, 13);
             this.lblTotal.TabIndex = 2;
             this.lblTotal.Text = "Итого: 0 руб.";
+            this.lblTotal.Click += new System.EventHandler(this.lblTotal_Click);
             // 
             // btnConfirm
             // 
@@ -85,6 +90,7 @@
             this.btnConfirm.TabIndex = 3;
             this.btnConfirm.Text = "Оформить заказ";
             this.btnConfirm.UseVisualStyleBackColor = true;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
             // btnBack
             // 
@@ -94,6 +100,7 @@
             this.btnBack.TabIndex = 4;
             this.btnBack.Text = "Назад";
             this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // lblOrderNumber
             // 
@@ -103,6 +110,13 @@
             this.lblOrderNumber.Size = new System.Drawing.Size(80, 13);
             this.lblOrderNumber.TabIndex = 5;
             this.lblOrderNumber.Text = "Номер заказа";
+            this.lblOrderNumber.Click += new System.EventHandler(this.lblOrderNumber_Click);
+            // 
+            // Column5
+            // 
+            this.Column5.HeaderText = "Фото";
+            this.Column5.Name = "Column5";
+            this.Column5.ReadOnly = true;
             // 
             // Column1
             // 
@@ -155,6 +169,7 @@
         private System.Windows.Forms.Button btnConfirm;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Label lblOrderNumber;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
