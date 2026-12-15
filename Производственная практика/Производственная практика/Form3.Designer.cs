@@ -39,6 +39,7 @@
             this.btnConfirm = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.lblOrderNumber = new System.Windows.Forms.Label();
+            this.delete_button = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrder)).BeginInit();
             this.SuspendLayout();
             // 
@@ -114,9 +115,9 @@
             // 
             // btnConfirm
             // 
-            this.btnConfirm.Location = new System.Drawing.Point(534, 405);
+            this.btnConfirm.Location = new System.Drawing.Point(575, 405);
             this.btnConfirm.Name = "btnConfirm";
-            this.btnConfirm.Size = new System.Drawing.Size(254, 38);
+            this.btnConfirm.Size = new System.Drawing.Size(213, 38);
             this.btnConfirm.TabIndex = 3;
             this.btnConfirm.Text = "Оформить заказ";
             this.btnConfirm.UseVisualStyleBackColor = true;
@@ -126,7 +127,7 @@
             // 
             this.btnBack.Location = new System.Drawing.Point(12, 405);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(304, 33);
+            this.btnBack.Size = new System.Drawing.Size(237, 33);
             this.btnBack.TabIndex = 4;
             this.btnBack.Text = "Назад";
             this.btnBack.UseVisualStyleBackColor = true;
@@ -142,11 +143,22 @@
             this.lblOrderNumber.Text = "Номер заказа";
             this.lblOrderNumber.Click += new System.EventHandler(this.lblOrderNumber_Click);
             // 
+            // delete_button
+            // 
+            this.delete_button.Location = new System.Drawing.Point(343, 405);
+            this.delete_button.Name = "delete_button";
+            this.delete_button.Size = new System.Drawing.Size(191, 38);
+            this.delete_button.TabIndex = 6;
+            this.delete_button.Text = "Удалить";
+            this.delete_button.UseVisualStyleBackColor = true;
+            this.delete_button.Click += new System.EventHandler(this.delete_button_Click);
+            // 
             // ФормированиеЗаказа
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.delete_button);
             this.Controls.Add(this.lblOrderNumber);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.btnConfirm);
@@ -175,5 +187,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.Button delete_button;
     }
 }

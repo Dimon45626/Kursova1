@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -7,7 +8,6 @@ namespace Производственная_практика
     public partial class ФормированиеЗаказа : Form
     {
         private string номерЗаказа;
-
         private bool обновлениеТаблицы = false;
 
         public ФормированиеЗаказа()
@@ -82,16 +82,6 @@ namespace Производственная_практика
                 ReadOnly = true
             });
 
-            dgvOrder.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "Удалить",
-                HeaderText = "",
-                Text = "Удалить",
-                UseColumnTextForButtonValue = true,
-                FillWeight = 17,
-                ReadOnly = true
-            });
-
             dgvOrder.Columns["Фото"].DefaultCellStyle.NullValue = null;
         }
 
@@ -103,17 +93,14 @@ namespace Производственная_практика
             btnConfirm.Click -= btnConfirm_Click;
             btnConfirm.Click += btnConfirm_Click;
 
+            delete_button.Click -= delete_button_Click;
+            delete_button.Click += delete_button_Click;
+
             dgvOrder.CellValueChanged -=
                 dgvOrder_CellValueChanged;
 
             dgvOrder.CellValueChanged +=
                 dgvOrder_CellValueChanged;
-
-            dgvOrder.CellContentClick -=
-                dgvOrder_CellContentClick;
-
-            dgvOrder.CellContentClick +=
-                dgvOrder_CellContentClick;
 
             dgvOrder.CurrentCellDirtyStateChanged -=
                 dgvOrder_CurrentCellDirtyStateChanged;
@@ -145,8 +132,7 @@ namespace Производственная_практика
                         товар.Название + " (" + товар.Порода + ")",
                         товар.Цена.ToString("N2") + " руб.",
                         товар.Количество,
-                        сумма.ToString("N2") + " руб.",
-                        "Удалить"
+                        сумма.ToString("N2") + " руб."
                     );
 
                     dgvOrder.Rows[индекс].Tag = товар;
@@ -162,6 +148,9 @@ namespace Производственная_практика
 
                 btnConfirm.Enabled =
                     Каталогтоваров.МойЗаказ.Count > 0;
+
+                delete_button.Enabled =
+                    dgvOrder.Rows.Count > 0;
             }
             finally
             {
@@ -254,23 +243,32 @@ namespace Производственная_практика
                 "Итого: " + итог.ToString("N2") + " руб.";
         }
 
-        private void dgvOrder_CellContentClick(
-            object sender, DataGridViewCellEventArgs e)
+        // Удаление выбранного товара отдельной кнопкой
+        private void delete_button_Click(
+            object sender, EventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
-                return;
+            if (dgvOrder.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    "Сначала выберите товар в таблице!",
+                    "Внимание",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
-            if (dgvOrder.Columns[e.ColumnIndex].Name != "Удалить")
                 return;
+            }
 
-            var товар = dgvOrder.Rows[e.RowIndex].Tag as
+            DataGridViewRow строка =
+                dgvOrder.SelectedRows[0];
+
+            var товар = строка.Tag as
                 Каталогтоваров.ПозицияЗаказа;
 
             if (товар == null)
                 return;
 
             DialogResult ответ = MessageBox.Show(
-                "Удалить этот товар из заказа?",
+                "Удалить выбранный товар из заказа?",
                 "Удаление товара",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
@@ -354,9 +352,9 @@ namespace Производственная_практика
         {
         }
 
-        private void ФормированиеЗаказа_Load(object sender, EventArgs e)
+        private void ФормированиеЗаказа_Load(
+            object sender, EventArgs e)
         {
-
         }
     }
 }
