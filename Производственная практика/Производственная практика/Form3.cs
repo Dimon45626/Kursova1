@@ -356,5 +356,9 @@ namespace Производственная_практика
             object sender, EventArgs e)
         {
         }
+        private void dgvOrder_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Обработчик больше не используется
+        }
     }
 }
